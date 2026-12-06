@@ -148,8 +148,6 @@ public class RunCutscene1 : MonoBehaviour
         //camera.transform.SetParent(body.transform, true);
         //camera.transform.position = new Vector3(0, 6, -4);
 
-        
-
         state = AnimeState.ZERO;
 
         scene = true;
