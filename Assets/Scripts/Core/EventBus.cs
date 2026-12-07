@@ -94,4 +94,11 @@ public class EventBus
     {
         SpinPoint?.Invoke();
     }
+
+    public event Action SceneStart;
+
+    public void OnCinema()
+    {
+        SceneStart?.Invoke();
+    }
 }

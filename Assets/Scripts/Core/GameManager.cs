@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
         MENU,
         PREGAME,
         INGAME,
+        CINEMATIC,
         GAMEOVER
     }
     public GameState state;
@@ -39,6 +40,8 @@ public class GameManager : MonoBehaviour
         EventBus.Instance.EscapeHit += Pause;
         EventBus.Instance.Play += GameStart;
         EventBus.Instance.GameEnd += GameOver;
+        EventBus.Instance.SceneStart += Cinema;
+        EventBus.Instance.INGAME += Return;
         state = GameState.PREGAME;
     }
 
@@ -114,6 +117,15 @@ public class GameManager : MonoBehaviour
     {
         if (side == "Blue"){oran_goals++;}
         else if (side == "Orange"){blue_goals++;}
+    }
+
+    public void Cinema()
+    {
+        state = GameState.CINEMATIC;
+    }
+    public void Return()
+    {
+        state = GameState.INGAME;
     }
 
 }

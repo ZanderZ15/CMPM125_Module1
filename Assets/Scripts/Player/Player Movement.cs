@@ -51,6 +51,7 @@ public class Movement : MonoBehaviour
     }
     void FixedUpdate()
     {
+        if (GameManager.Instance.state == GameManager.GameState.CINEMATIC) return;
         RayPos = new Vector3(transform.position.x, transform.position.y + .5f, transform.position.z);
         Debug.DrawRay(RayPos, Vector3.down * rayLength, Color.red, 0.1f);
         if (paused) {return;}

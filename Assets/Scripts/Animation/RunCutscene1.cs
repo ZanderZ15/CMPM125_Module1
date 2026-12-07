@@ -23,6 +23,7 @@ public class RunCutscene1 : MonoBehaviour
 
     public enum AnimeState
     {
+        MONE,
         ZERO,
         FIRST,
         SECOND,
@@ -69,15 +70,22 @@ public class RunCutscene1 : MonoBehaviour
 
         switch (state)
         {
+            case AnimeState.MONE:
+                break;
             case AnimeState.ZERO:
                 break;
             case AnimeState.FIRST:
-                if (ball == null){ball = Instantiate(ballPrefab, spawnLocation, spawnRotation);}
+                if (ball == null)
+                {
+                    ball = Instantiate(ballPrefab, spawnLocation, spawnRotation);
+                    ball.GetComponent<Movable>().enabled = false;
+                }
                 else
                 {
                     ball.transform.position = spawnLocation;
                     ball.SetActive(true);
                 }
+                
                 lookDirection = ball.transform.position - camera.transform.position;
                 rb.AddRelativeForce(Vector3.back*acc/4, ForceMode.Acceleration);
                 CapSpeed(rb);
@@ -155,7 +163,9 @@ public class RunCutscene1 : MonoBehaviour
     Vector3 pos;
     void OnTriggerEnter(Collider other)
     {
+
         EventBus.Instance.OnMenuOpen(); //Should pause all movement
+        EventBus.Instance.OnCinema();
         camera = other.transform.Find("PlayerCam").gameObject;
         
         SavedPosC = camera.transform.position;
@@ -174,20 +184,30 @@ public class RunCutscene1 : MonoBehaviour
 
 
 
-        state = AnimeState.ZERO;
+        state = AnimeState.MONE;
 
         scene = true;
+        c = 0;
     }
     Vector3 direction;
     Vector3 lookDirection;
     float speed = 1f;
     float lookSpeed = 10f;
+    float c = 0;
     void TweenCamera()
     {
-        //Ideally parabola over and out of the current room and into the box, cut for time
         
+        
+        
+        if (state == AnimeState.MONE)
+        {
+            camera.transform.Rotate(Vector3.up, 70f * Time.deltaTime, Space.World);
+            c += 40f*Time.deltaTime;
+            if (c < 360) return;
+            state = AnimeState.ZERO;
+            
+        }
         direction = cameraTarget - camera.transform.position;
-
         if (state == AnimeState.ZERO) {
             lookDirection = AnimePlayer.transform.position - camera.transform.position;
             lookSpeed = 10f;
