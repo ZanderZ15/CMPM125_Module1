@@ -73,6 +73,11 @@ public class RunCutscene1 : MonoBehaviour
                 break;
             case AnimeState.FIRST:
                 if (ball == null){ball = Instantiate(ballPrefab, spawnLocation, spawnRotation);}
+                else
+                {
+                    ball.transform.position = spawnLocation;
+                    ball.SetActive(true);
+                }
                 lookDirection = ball.transform.position - camera.transform.position;
                 rb.AddRelativeForce(Vector3.back*acc/4, ForceMode.Acceleration);
                 CapSpeed(rb);
@@ -140,12 +145,28 @@ public class RunCutscene1 : MonoBehaviour
         }
         TweenCamera();
     }
-
+    Vector3 SavedPosC;
+    Quaternion SavedRotC;
+    Vector3 SavedPosP;
+    Quaternion SavedRotP;
+    Vector3 SavedPosB;
+    Quaternion SavedRotB;
     
+    Vector3 pos;
     void OnTriggerEnter(Collider other)
     {
         EventBus.Instance.OnMenuOpen(); //Should pause all movement
         camera = other.transform.Find("PlayerCam").gameObject;
+        
+        SavedPosC = camera.transform.position;
+        SavedRotC = camera.transform.rotation;
+
+        SavedPosP = AnimePlayer.transform.Find("Body").transform.position;
+        SavedRotP = AnimePlayer.transform.Find("Body").transform.rotation;
+
+        SavedPosB = AnimeBot.transform.Find("Body").transform.position;
+        SavedRotB = AnimeBot.transform.Find("Body").transform.rotation;
+
         player = other.transform.parent.gameObject;
 
         GameObject body = AnimePlayer.transform.Find("Body").gameObject;
@@ -224,14 +245,24 @@ public class RunCutscene1 : MonoBehaviour
     void Spin()
     {
         state = AnimeState.SPIN;
+        button.SetActive(true);
     }
 
     public void Return()
     {
-        //Return things hide ball
+        ball.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
+        ball.SetActive(false);
         //put things back
+        AnimePlayer.transform.Find("Body").transform.position = SavedPosP;
+        AnimePlayer.transform.Find("Body").transform.rotation = SavedRotP;
+        AnimeBot.transform.Find("Body").transform.position = SavedPosB;
+        AnimeBot.transform.Find("Body").transform.rotation = SavedRotB;
         //return camera
+        camera.transform.position = SavedPosC;
+        camera.transform.rotation = SavedRotC;
         //Call Ingame or wtv
+        EventBus.Instance.GamePlaying();
+        button.SetActive(false);
     }
 
 }
