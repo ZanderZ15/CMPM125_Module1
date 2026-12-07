@@ -250,6 +250,8 @@ public class RunCutscene1 : MonoBehaviour
 
     public void Return()
     {
+        scene = false;
+        button.SetActive(false);
         ball.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         ball.SetActive(false);
         //put things back
@@ -262,7 +264,7 @@ public class RunCutscene1 : MonoBehaviour
         camera.transform.rotation = SavedRotC;
         //Call Ingame or wtv
         EventBus.Instance.GamePlaying();
-        button.SetActive(false);
+        
     }
 
 }
