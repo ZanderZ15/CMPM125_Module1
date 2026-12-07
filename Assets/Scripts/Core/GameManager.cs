@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
     }
     }
     private bool horror_mode = false;
-    private float audio_volume = .1f;
+    private float audio_volume = .01f;
     private float fov = 60f;
     private int blue_goals = 0;
     private int oran_goals = 0;

@@ -422,9 +422,9 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.05
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -518,6 +518,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aca76676ca794e145a24a8c06835789b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EngineNoises
+  idle: {fileID: 8300000, guid: c502041826854664683f9914f63427b0, type: 3}
+  low: {fileID: 8300000, guid: 75fa27e467267c74f91f1f6f4e74ff88, type: 3}
+  med: {fileID: 8300000, guid: 30ab19edabbfdea499f3db426001e120, type: 3}
+  high: {fileID: 8300000, guid: 132c1515ea005404fb6144c976c99ed6, type: 3}
+  max: {fileID: 8300000, guid: aa60e7347d433244fb6223eac9a95b85, type: 3}
+  gear: 0
 --- !u!4 &8796231919596306842 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8e9388404c8003748851d7f3588011b7, type: 3}

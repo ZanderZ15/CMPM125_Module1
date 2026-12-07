@@ -5,7 +5,7 @@ public class AudioController : MonoBehaviour
     [SerializeField] AudioSource bgm;
     public void Start() 
     {
-        bgm.volume = GameManager.Instance.getAudio();
+        SetVolume(GameManager.Instance.getAudio());
     }
     public void SetVolume(float volume)
     {
