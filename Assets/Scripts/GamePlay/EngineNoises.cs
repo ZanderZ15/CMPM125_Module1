@@ -20,7 +20,6 @@ public class EngineNoises : MonoBehaviour
         MAX
     }
     public Gear gear;
-    bool switched = false;
     Vector3 test;
     void Start()
     {

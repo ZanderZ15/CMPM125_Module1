@@ -19,6 +19,8 @@ public class RunCutscene1 : MonoBehaviour
 
     private bool scene = false;
 
+    [SerializeField] GameObject button;
+
     public enum AnimeState
     {
         ZERO,
@@ -47,6 +49,8 @@ public class RunCutscene1 : MonoBehaviour
         spawnRotation = Quaternion.identity;
 
         cameraTarget = new Vector3(-75f, 10f, 0f);
+
+        button.SetActive(false);
     }
     void OnDisable()
     {
@@ -137,6 +141,7 @@ public class RunCutscene1 : MonoBehaviour
         TweenCamera();
     }
 
+    
     void OnTriggerEnter(Collider other)
     {
         EventBus.Instance.OnMenuOpen(); //Should pause all movement
@@ -145,8 +150,8 @@ public class RunCutscene1 : MonoBehaviour
 
         GameObject body = AnimePlayer.transform.Find("Body").gameObject;
         rb = body.GetComponent<Rigidbody>();
-        //camera.transform.SetParent(body.transform, true);
-        //camera.transform.position = new Vector3(0, 6, -4);
+
+
 
         state = AnimeState.ZERO;
 
@@ -220,4 +225,13 @@ public class RunCutscene1 : MonoBehaviour
     {
         state = AnimeState.SPIN;
     }
+
+    public void Return()
+    {
+        //Return things hide ball
+        //put things back
+        //return camera
+        //Call Ingame or wtv
+    }
+
 }
